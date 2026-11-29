@@ -267,6 +267,14 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- ─── Blog: Gaming (1) ───────────────────────────────────── -->
+  <url>
+    <loc>https://nexalc.com/blog/gta-6-money-methods-glitches-run-estimator/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <!-- ─── Trust & Reference Pages (2) ────────────────────────── -->
   <url>
     <loc>https://nexalc.com/glossary/</loc>

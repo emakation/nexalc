@@ -1520,6 +1520,52 @@
       var listEl = document.getElementById('ltpActivityList');
       if (!listEl) return;
 
+      var lastSummary = { totalCash: 0, totalRuns: 0, totalMinutes: 0, riskText: 'None' };
+      var calcTrackTimer = null;
+
+      function trackGA4(eventName, params) {
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, params || {});
+          }
+        } catch (err) {
+          // Safe no-op when analytics is blocked or unavailable
+        }
+      }
+
+      function scheduleCalcTrack(actionType, activityId) {
+        if (calcTrackTimer) {
+          window.clearTimeout(calcTrackTimer);
+        }
+        calcTrackTimer = window.setTimeout(function() {
+          calcTrackTimer = null;
+          trackGA4('leonida_calc_use', {
+            event_category: 'leonida_estimator',
+            action_type: actionType || 'update',
+            activity_id: activityId || 'all',
+            session_mode: state.mode,
+            total_runs: lastSummary.totalRuns,
+            total_cash: lastSummary.totalCash,
+            risk_level: lastSummary.riskText,
+            page_path: window.location.pathname || '/'
+          });
+        }, 800);
+      }
+
+      var wetsboLinks = document.querySelectorAll('a[href="https://kindlyorganized.gumroad.com/l/wetsbo"]');
+      for (var w = 0; w < wetsboLinks.length; w++) {
+        wetsboLinks[w].addEventListener('click', function() {
+          var isSidebar = Boolean(this.closest('.ltp-sidebar'));
+          trackGA4('gumroad_wetsbo_click', {
+            event_category: 'companion_printable',
+            link_url: 'https://kindlyorganized.gumroad.com/l/wetsbo',
+            placement: isSidebar ? 'sidebar_card' : 'inline_card',
+            link_text: (this.textContent || '').replace(/\s+/g, ' ').trim(),
+            page_path: window.location.pathname || '/'
+          });
+        });
+      }
+
       function renderRows() {
         listEl.innerHTML = '';
         for (var i = 0; i < ACTIVITIES.length; i++) {
@@ -1644,6 +1690,13 @@
           }
         }
 
+        lastSummary = {
+          totalCash: Math.round(totalCash),
+          totalRuns: totalRuns,
+          totalMinutes: totalMinutes,
+          riskText: riskText
+        };
+
         var modeNote = state.mode === 'online'
           ? 'Online estimate (use net take after crew cuts)'
           : 'Story Mode estimate (no server cooldowns)';
@@ -1699,6 +1752,9 @@
           }
         }
         updateSummaryAndRows();
+        if (role === 'toggle' || role === 'preset') {
+          scheduleCalcTrack(role, id);
+        }
       });
 
       listEl.addEventListener('input', function(e) {
@@ -1718,6 +1774,7 @@
             if (cb) cb.checked = true;
           }
           updateSummaryAndRows();
+          scheduleCalcTrack('runs_input', id);
         } else if (role === 'payout') {
           var payVal = Number(e.target.value);
           row.payout = isFinite(payVal) && payVal >= 0 ? Math.min(Math.round(payVal), 99999999) : 0;
@@ -1725,6 +1782,7 @@
           var sel = card.querySelector('[data-role="preset"]');
           if (sel) sel.value = String(row.presetIndex);
           updateSummaryAndRows();
+          scheduleCalcTrack('payout_input', id);
         }
       });
 
@@ -1750,6 +1808,7 @@
         var input = card.querySelector('[data-role="runs"]');
         if (input) input.value = row.runs;
         updateSummaryAndRows();
+        scheduleCalcTrack('runs_step_' + role, id);
       });
 
       var modeButtons = document.querySelectorAll('.ltp-mode-btn');
@@ -1757,6 +1816,7 @@
         modeButtons[i].addEventListener('click', function() {
           state.mode = this.getAttribute('data-mode') === 'online' ? 'online' : 'story';
           updateSummaryAndRows();
+          scheduleCalcTrack('mode_switch', state.mode);
         });
       }
 
@@ -1785,6 +1845,7 @@
           }
           renderRows();
           updateSummaryAndRows();
+          scheduleCalcTrack('quick_preset', presetKey);
         });
       }
 
@@ -1799,6 +1860,7 @@
           }
           renderRows();
           updateSummaryAndRows();
+          scheduleCalcTrack('reset', 'all');
         });
       }
 
