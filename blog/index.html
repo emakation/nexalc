@@ -263,10 +263,13 @@
     }
     .editors-picks-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 16px;
     }
-    @media (max-width: 768px) {
+    @media (max-width: 1080px) {
+      .editors-picks-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
       .editors-picks-grid { grid-template-columns: 1fr; }
     }
     .editors-pick-card {
@@ -524,6 +527,7 @@
     .card-cat.currency { color: #4ECDC4; }
     .card-cat.age { color: var(--orange); }
     .card-cat.tip { color: #4ECDC4; }
+    .card-cat.gaming { color: #F59E0B; }
 
     .card-title {
       font-family: 'Syne', sans-serif;
@@ -735,6 +739,24 @@
             Read Article →
           </div>
         </a>
+
+        <!-- Pick 4: GTA VI Money Methods & Leonida Cash Run Estimator -->
+        <a href="/blog/gta-6-money-methods-glitches-run-estimator/" class="editors-pick-card">
+          <div>
+            <div class="card-visual card-visual--thumb">
+              <img src="/assets/images/blog/gta-6-money-methods-glitches-run-estimator.jpg" alt="Matte black vault dial beside a dark clipboard checklist and banded cash stack illustrating Leonida cash runs and robbery tracking" loading="lazy" width="1200" height="675" />
+            </div>
+            <div class="editors-pick-top">
+              <span class="editors-pick-tag">GAMING</span>
+              <span class="editors-pick-badge">8 min read</span>
+            </div>
+            <h3 class="editors-pick-title">GTA VI Money Methods, Glitches &amp; Leonida Cash Run Estimator</h3>
+            <p class="editors-pick-excerpt">Interactive Leonida cash and run estimator plus honest answers on legit payouts, patched money glitches, cheat codes, and single-player vs. online ban risks.</p>
+          </div>
+          <div class="editors-pick-link">
+            Read Article →
+          </div>
+        </a>
       </div>
     </section>
 
@@ -749,7 +771,7 @@
     <!-- FIX B3: Category Filter with Dynamic Counts -->
     <div class="filter-bar" id="blogFilterBar" role="tablist" aria-label="Article Categories">
       <button class="filter-btn active" data-category="all" id="filterBtnAll">
-        All <span class="filter-count" id="count-all">(26)</span>
+        All <span class="filter-count" id="count-all">(27)</span>
       </button>
       <button class="filter-btn" data-category="finance" id="filterBtnFinance">
         Finance <span class="filter-count" id="count-finance">(14)</span>
@@ -763,16 +785,41 @@
       <button class="filter-btn" data-category="time" id="filterBtnTime">
         Time <span class="filter-count" id="count-time">(3)</span>
       </button>
+      <button class="filter-btn" data-category="gaming" id="filterBtnGaming">
+        Gaming <span class="filter-count" id="count-gaming">(1)</span>
+      </button>
     </div>
 
     <!-- SECTION HEADER -->
     <div class="section-header">
       <span class="section-title">All Articles</span>
-      <span class="section-count" id="visible-count">Showing 26 articles</span>
+      <span class="section-count" id="visible-count">Showing 27 articles</span>
     </div>
 
     <!-- CARD GRID -->
     <div class="card-grid" id="card-grid">
+
+      <!-- GTA VI Money Methods, Glitches & Leonida Cash Run Estimator -->
+      <a href="/blog/gta-6-money-methods-glitches-run-estimator/" class="post-card" data-category="gaming">
+        <div class="card-visual card-visual--thumb">
+          <img src="/assets/images/blog/gta-6-money-methods-glitches-run-estimator.jpg" alt="Matte black vault dial beside a dark clipboard checklist and banded cash stack illustrating Leonida cash runs and robbery tracking" loading="lazy" width="1200" height="675" />
+        </div>
+        <div class="card-body">
+          <span class="card-cat gaming">Gaming</span>
+          <div class="card-title">GTA VI Money Methods, Glitches &amp; Leonida Cash Run Estimator</div>
+          <p class="card-excerpt">Estimate total cash, run time, and risk across store stick-ups, jewelry runs, side hustles, and vault jobs—plus direct answers on glitches, cheats, and online rules.</p>
+          <div class="card-meta">
+            <span class="card-meta-left">
+              <span>8 min read</span>
+              <span>Nov 29, 2026</span>
+            </span>
+            <span class="card-read-link">
+              Read
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
 
       <!-- Best Holiday Budget Templates 2026 -->
       <a href="/blog/best-holiday-budget-templates-2026/" class="post-card" data-category="finance">
@@ -1462,11 +1509,12 @@
         finance: 'Finance Articles',
         health: 'Health & Wellness',
         currency: 'Currency & Exchange',
-        time: 'Time & Demographics'
+        time: 'Time & Demographics',
+        gaming: 'Gaming Guides'
       };
 
       function updateCategoryCounts() {
-        const counts = { all: 0, finance: 0, health: 0, currency: 0, time: 0 };
+        const counts = { all: 0, finance: 0, health: 0, currency: 0, time: 0, gaming: 0 };
         cards.forEach(card => {
           const title = (card.querySelector('.card-title')?.textContent || '').toLowerCase();
           const excerpt = (card.querySelector('.card-excerpt')?.textContent || '').toLowerCase();
@@ -1486,12 +1534,14 @@
         const countHealth = document.getElementById('count-health');
         const countCurrency = document.getElementById('count-currency');
         const countTime = document.getElementById('count-time');
+        const countGaming = document.getElementById('count-gaming');
 
         if (countAll) countAll.textContent = `(${counts.all})`;
         if (countFinance) countFinance.textContent = `(${counts.finance})`;
         if (countHealth) countHealth.textContent = `(${counts.health})`;
         if (countCurrency) countCurrency.textContent = `(${counts.currency})`;
         if (countTime) countTime.textContent = `(${counts.time})`;
+        if (countGaming) countGaming.textContent = `(${counts.gaming})`;
       }
 
       function applyFilterAndSearch() {
